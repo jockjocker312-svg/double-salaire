@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GrandPrix — Concours Officiel</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #F0D080;
+    --gold-dim: rgba(201,168,76,0.15);
+    --bg: #0A0A0A;
+    --bg2: #111111;
+    --bg3: #1A1A1A;
+    --text: #F0EDE8;
+    --muted: #7A7570;
+    --border: rgba(201,168,76,0.2);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem 4rem;
+    background: linear-gradient(to bottom, rgba(10,10,10,0.95), transparent);
+    backdrop-filter: blur(4px);
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .logo span { color: var(--text); }
+
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--gold); }
+
+  .nav-links { display: flex; gap: 2.5rem; }
+
+  .btn-nav {
+    background: var(--gold);
+    color: #000 !important;
+    padding: 0.6rem 1.4rem;
+    border-radius: 2px;
+    font-weight: 500;
+    transition: background 0.2s, transform 0.2s !important;
+  }
+  .btn-nav:hover { background: var(--gold-light) !important; transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 30%, rgba(201,168,76,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 30% at 20% 80%, rgba(201,168,76,0.04) 0%, transparent 60%);
+  }
+
+  .hero-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 0%, transparent 70%);
+  }
+
+  .hero-content { position: relative; z-index: 1; max-width: 780px; }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--gold-dim);
+    border: 1px solid var(--border);
+    color: var(--gold);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.45rem 1rem;
+    border-radius: 2px;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--gold);
+    display: block;
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 500px;
+    margin: 0 auto 3rem;
+    line-height: 1.7;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: #000;
+    border: none;
+    padding: 1rem 2.5rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.25s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(201,168,76,0.3);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 1rem 2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.25s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* STATS */
+  .stats {
+    display: flex;
+    justify-content: center;
+    gap: 0.5px;
+    margin-top: 5rem;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+
+  .stat {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 1.5rem 2.5rem;
+    text-align: center;
+    flex: 1;
+    max-width: 200px;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 0.3rem;
+    display: block;
+  }
+
+  /* SECTION */
+  section { padding: 7rem 2rem; }
+
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 0.75rem;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-sub {
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.7;
+    max-width: 500px;
+  }
+
+  /* HOW IT WORKS */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1px;
+    margin-top: 4rem;
+    background: var(--border);
+  }
+
+  .step {
+    background: var(--bg);
+    padding: 3rem 2rem;
+    position: relative;
+    transition: background 0.3s;
+  }
+
+  .step:hover { background: var(--bg2); }
+
+  .step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--gold-dim);
+    line-height: 1;
+    margin-bottom: 1.5rem;
+    transition: color 0.3s;
+  }
+
+  .step:hover .step-num { color: rgba(201,168,76,0.3); }
+
+  .step h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .step p { color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
+
+  /* PRIZES */
+  .prizes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr 1fr;
+    gap: 1px;
+    margin-top: 4rem;
+    background: var(--border);
+  }
+
+  .prize-card {
+    background: var(--bg2);
+    padding: 3rem 2rem;
+    text-align: center;
+    position: relative;
+    transition: background 0.3s;
+  }
+
+  .prize-card.featured {
+    background: var(--bg3);
+    border-top: 2px solid var(--gold);
+  }
+
+  .prize-card:hover { background: #161616; }
+
+  .prize-rank {
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .prize-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .prize-desc { color: var(--muted); font-size: 0.85rem; margin-top: 1rem; }
+
+  .prize-tag {
+    display: inline-block;
+    background: var(--gold);
+    color: #000;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    border-radius: 1px;
+    margin-top: 1.5rem;
+  }
+
+  /* FORM SECTION */
+  #participer {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .form-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .form-info .section-sub { margin-bottom: 3rem; }
+
+  .trust-items { display: flex; flex-direction: column; gap: 1rem; }
+
+  .trust-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .trust-icon {
+    width: 36px; height: 36px;
+    background: var(--gold-dim);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--gold);
+    font-size: 1rem;
+  }
+
+  .trust-text strong { display: block; font-size: 0.9rem; margin-bottom: 0.2rem; }
+  .trust-text span { color: var(--muted); font-size: 0.8rem; }
+
+  /* FORM */
+  .contest-form { display: flex; flex-direction: column; gap: 1.2rem; }
+
+  .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+
+  label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  input[type="text"],
+  input[type="email"] {
+    background: var(--bg);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: var(--text);
+    padding: 0.9rem 1.2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    border-radius: 2px;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+
+  input:focus { border-color: var(--gold); }
+  input::placeholder { color: rgba(255,255,255,0.15); }
+
+  .checkbox-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    margin-top: 0.5rem;
+  }
+
+  input[type="checkbox"] {
+    width: 16px; height: 16px;
+    accent-color: var(--gold);
+    flex-shrink: 0;
+    margin-top: 2px;
+    cursor: pointer;
+  }
+
+  .checkbox-group label {
+    font-size: 0.8rem;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--muted);
+    line-height: 1.5;
+    cursor: pointer;
+  }
+
+  .checkbox-group label a { color: var(--gold); text-decoration: none; }
+
+  .btn-submit {
+    background: var(--gold);
+    color: #000;
+    border: none;
+    padding: 1.1rem 2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.25s;
+    margin-top: 0.5rem;
+    width: 100%;
+  }
+  .btn-submit:hover {
+    background: var(--gold-light);
+    box-shadow: 0 8px 30px rgba(201,168,76,0.25);
+    transform: translateY(-1px);
+  }
+  .btn-submit:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  .form-note {
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.6;
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+
+  .modal-overlay.active { opacity: 1; pointer-events: all; }
+
+  .modal {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 3.5rem;
+    max-width: 480px;
+    width: 100%;
+    text-align: center;
+    transform: translateY(20px);
+    transition: transform 0.4s;
+    position: relative;
+  }
+
+  .modal-overlay.active .modal { transform: translateY(0); }
+
+  .modal-icon {
+    width: 72px; height: 72px;
+    background: var(--gold-dim);
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 2rem;
+    font-size: 2rem;
+  }
+
+  .modal h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .modal p { color: var(--muted); font-size: 0.95rem; line-height: 1.7; margin-bottom: 2rem; }
+
+  .modal-name { color: var(--gold); }
+
+  .modal-close {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 0.8rem 2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+  .modal-close:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* LOADING STATE */
+  .loading-state {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 2rem 0;
+  }
+
+  .loading-state.active { display: flex; }
+
+  .spinner {
+    width: 48px; height: 48px;
+    border: 2px solid var(--border);
+    border-top-color: var(--gold);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .loading-text { color: var(--muted); font-size: 0.9rem; letter-spacing: 0.06em; }
+
+  /* FOOTER */
+  footer {
+    padding: 3rem 4rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+
+  footer .logo { font-size: 1.1rem; }
+
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+
+  .footer-copy { color: var(--muted); font-size: 0.8rem; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 2rem; }
+    .nav-links { display: none; }
+    .form-wrapper { grid-template-columns: 1fr; gap: 3rem; }
+    .prizes-grid { grid-template-columns: 1fr; }
+    .stats { flex-wrap: wrap; }
+    .stat { max-width: 150px; }
+    footer { flex-direction: column; text-align: center; }
+    .footer-links { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Grand<span>Prix</span></div>
+  <div class="nav-links">
+    <a href="#comment">Comment ça marche</a>
+    <a href="#dotations">Dotations</a>
+    <a href="#participer">Participer</a>
+  </div>
+  <a href="#participer" class="btn-nav">Participer</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-content">
+    <div class="badge">Concours officiel · Édition 2025</div>
+    <h1>
+      Remportez jusqu'à
+      <em>10 000 €</em>
+    </h1>
+    <p class="hero-sub">Un tirage au sort équitable, transparent et gratuit. Inscrivez-vous en moins d'une minute et tentez votre chance.</p>
+    <div class="hero-cta">
+      <a href="#participer" class="btn-primary">Participer gratuitement</a>
+      <a href="#comment" class="btn-secondary">En savoir plus</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <span class="stat-num" id="counter1">0</span>
+        <span class="stat-label">Participants</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">3</span>
+        <span class="stat-label">Gagnants</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">10K€</span>
+        <span class="stat-label">Prix max</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" id="countdown">—</span>
+        <span class="stat-label">Jours restants</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="comment">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Processus</div>
+      <h2 class="section-title">Comment participer ?</h2>
+      <p class="section-sub">Un processus simple et transparent en trois étapes.</p>
+    </div>
+    <div class="steps reveal">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Inscrivez-vous</h3>
+        <p>Remplissez le formulaire avec votre nom et votre email. Gratuit, sans carte bancaire.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>Confirmation</h3>
+        <p>Vous recevez un email de confirmation de votre participation au tirage.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Tirage officiel</h3>
+        <p>Le tirage a lieu le 31 décembre 2025. Les gagnants sont contactés par email.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h3>Vous gagnez</h3>
+        <p>Le virement est effectué sous 7 jours ouvrés après vérification de l'identité.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRIZES -->
+<section id="dotations" style="background: var(--bg2); border-top: 1px solid var(--border);">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Dotations</div>
+      <h2 class="section-title">Les prix à remporter</h2>
+      <p class="section-sub">Trois gagnants sélectionnés lors du tirage au sort officiel.</p>
+    </div>
+    <div class="prizes-grid reveal">
+      <div class="prize-card">
+        <div class="prize-rank">2ème Prix</div>
+        <div class="prize-amount">3 000€</div>
+        <p class="prize-desc">Virement bancaire direct sur votre compte.</p>
+        <span class="prize-tag" style="background: var(--bg3); color: var(--muted); border: 1px solid var(--border);">1 gagnant</span>
+      </div>
+      <div class="prize-card featured">
+        <div class="prize-rank">1er Prix ✦</div>
+        <div class="prize-amount">10 000€</div>
+        <p class="prize-desc">Le grand prix. Virement bancaire sous 7 jours ouvrés.</p>
+        <span class="prize-tag">1 gagnant</span>
+      </div>
+      <div class="prize-card">
+        <div class="prize-rank">3ème Prix</div>
+        <div class="prize-amount">1 000€</div>
+        <p class="prize-desc">Virement bancaire direct sur votre compte.</p>
+        <span class="prize-tag" style="background: var(--bg3); color: var(--muted); border: 1px solid var(--border);">1 gagnant</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORM -->
+<section id="participer">
+  <div class="container">
+    <div class="form-wrapper">
+      <div class="form-info reveal">
+        <div class="section-label">Participation</div>
+        <h2 class="section-title">Tentez votre chance</h2>
+        <p class="section-sub">Inscription gratuite. Une participation par personne. Tirage au sort le 31 décembre 2025.</p>
+
+        <div class="trust-items" style="margin-top: 3rem;">
+          <div class="trust-item">
+            <div class="trust-icon">✓</div>
+            <div class="trust-text">
+              <strong>100% gratuit</strong>
+              <span>Aucun paiement requis, aucun abonnement caché.</span>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">🔒</div>
+            <div class="trust-text">
+              <strong>Données protégées</strong>
+              <span>Vos informations ne sont jamais vendues à des tiers.</span>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">⚖</div>
+            <div class="trust-text">
+              <strong>Tirage équitable</strong>
+              <span>Tous les participants ont les mêmes chances de gagner.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <form class="contest-form" id="contestForm">
+          <div class="form-group">
+            <label for="fullname">Nom complet</label>
+            <input type="text" id="fullname" placeholder="Jean Dupont" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Adresse email</label>
+            <input type="email" id="email" placeholder="jean@exemple.fr" required>
+          </div>
+          <div class="checkbox-group">
+            <input type="checkbox" id="terms" required>
+            <label for="terms">J'accepte les <a href="#">conditions générales</a> et la <a href="#">politique de confidentialité</a>. Je confirme avoir 18 ans ou plus.</label>
+          </div>
+          <button type="submit" class="btn-submit" id="submitBtn">Valider ma participation</button>
+          <p class="form-note">Une confirmation sera envoyée à votre adresse email. Tirage le 31/12/2025.</p>
+
+          <!-- Loading -->
+          <div class="loading-state" id="loadingState">
+            <div class="spinner"></div>
+            <p class="loading-text">Enregistrement de votre participation...</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">Grand<span>Prix</span></div>
+  <div class="footer-links">
+    <a href="#">Conditions générales</a>
+    <a href="#">Confidentialité</a>
+    <a href="#">Contact</a>
+  </div>
+  <p class="footer-copy">© 2025 GrandPrix — Tous droits réservés</p>
+</footer>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-icon">✦</div>
+    <h2>Participation <span class="modal-name" id="modalName"></span> enregistrée !</h2>
+    <p>Merci pour votre inscription. Un email de confirmation vous sera envoyé prochainement. Le tirage au sort aura lieu le <strong>31 décembre 2025</strong>. Bonne chance !</p>
+    <button class="modal-close" id="modalClose">Fermer</button>
+  </div>
+</div>
+
+<script>
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 100);
+      }
+    });
+  }, { threshold: 0.15 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Counter animation
+  function animateCounter(el, target, duration = 2000) {
+    let start = 0;
+    const step = target / (duration / 16);
+    const timer = setInterval(() => {
+      start = Math.min(start + step, target);
+      el.textContent = Math.floor(start).toLocaleString('fr-FR');
+      if (start >= target) clearInterval(timer);
+    }, 16);
+  }
+
+  // Trigger counter when hero is visible
+  const heroObserver = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) {
+      animateCounter(document.getElementById('counter1'), 1847);
+      heroObserver.disconnect();
+    }
+  });
+  heroObserver.observe(document.querySelector('.hero'));
+
+  // Countdown
+  function updateCountdown() {
+    const end = new Date('2025-12-31T23:59:59');
+    const now = new Date();
+    const diff = Math.max(0, end - now);
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    document.getElementById('countdown').textContent = days;
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 60000);
+
+  // Form submission
+  const form = document.getElementById('contestForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const loadingState = document.getElementById('loadingState');
+  const modalOverlay = document.getElementById('modalOverlay');
+  const modalClose = document.getElementById('modalClose');
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = document.getElementById('fullname').value.split(' ')[0];
+
+    // Show loading
+    submitBtn.style.display = 'none';
+    loadingState.classList.add('active');
+
+    setTimeout(() => {
+      loadingState.classList.remove('active');
+      submitBtn.style.display = 'block';
+
+      // Show modal
+      document.getElementById('modalName').textContent = name;
+      modalOverlay.classList.add('active');
+      form.reset();
+    }, 2000);
+  });
+
+  modalClose.addEventListener('click', () => {
+    modalOverlay.classList.remove('active');
+  });
+
+  modalOverlay.addEventListener('click', e => {
+    if (e.target === modalOverlay) modalOverlay.classList.remove('active');
+  });
+</script>
+</body>
+</html>
